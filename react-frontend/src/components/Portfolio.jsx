@@ -9,7 +9,7 @@ export default function Portfolio() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    fetch(`${API_URL}/api/portfolios?populate=*`)
+    fetch(`${API_URL}/api/portfolios?populate[folio]=true`)
       .then((response) => {
         if (!response.ok) {
           throw new Error("Portfolio API failed");
