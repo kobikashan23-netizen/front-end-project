@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from "react";
 
-const API_URL = "http://localhost:1337";
+const API_URL = "https://strapi-backend-production-a59fcfd2.up.railway.app";
 
 export default function Portfolio() {
   const [projects, setProjects] = useState([]);
@@ -29,9 +29,9 @@ export default function Portfolio() {
   }, []);
 
   const getImageUrl = (item) => {
-    const media = item.home || item.portfolio || item.image;
-
-    const image = media?.data?.attributes || media;
+    const media = item.folio;
+    const files = Array.isArray(media) ? media : media?.data || [];
+    const image = files[0]?.attributes || files[0];
 
     if (!image?.url) return "";
 
@@ -40,18 +40,13 @@ export default function Portfolio() {
       : `${API_URL}${image.url}`;
   };
 
-  if (loading) {
-    return <p>Loading Portfolio...</p>;
-  }
+  if (loading) return <p>Loading Portfolio...</p>;
 
-  if (error) {
-    return <p>{error}</p>;
-  }
+  if (error) return <p>{error}</p>;
 
   return (
     <section className="section" id="portfolio">
       <div className="container">
-
         <header className="section-heading">
           <h2>Portfolio</h2>
           <p>
@@ -69,7 +64,6 @@ export default function Portfolio() {
         </div>
 
         <div className="portfolio-grid">
-
           {projects.map((item) => {
             const imageUrl = getImageUrl(item);
 
@@ -78,7 +72,6 @@ export default function Portfolio() {
                 className="portfolio-card"
                 key={item.documentId || item.id}
               >
-
                 {imageUrl && (
                   <img
                     src={imageUrl}
@@ -87,24 +80,13 @@ export default function Portfolio() {
                 )}
 
                 <div className="portfolio-copy">
-
-                  <small>
-                    {item.category || "PORTFOLIO"}
-                  </small>
-
-                  <h3>
-                    {item.title || "Portfolio Project"}
-                  </h3>
-
-                  <p>
-                    {item.description || ""}
-                  </p>
-
+                  <small>{item.category || "PORTFOLIO"}</small>
+                  <h3>{item.title || "Portfolio Project"}</h3>
+                  <p>{item.description || ""}</p>
                 </div>
               </article>
             );
           })}
-
         </div>
       </div>
     </section>
